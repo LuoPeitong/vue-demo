@@ -1,0 +1,113 @@
+一、项目结构树
+------------------------------------------------------------
+project-root/
+├── .vscode/                  VS Code 工作区配置
+├── e2e/                      端到端测试用例目录
+├── public/                   原样拷贝的静态资源
+├── src/                      业务代码主目录
+├── .editorconfig             跨编辑器代码风格配置
+├── .gitattributes            Git 文件属性配置
+├── .gitignore                Git 忽略规则
+├── .oxlintrc.json            Oxlint 配置
+├── .prettierrc.json          Prettier 格式化配置
+├── eslint.config.js          ESLint 配置
+├── index.html                Vite 入口 HTML
+├── jsconfig.json             JS 项目路径别名与编辑器提示配置
+├── package.json              项目依赖与脚本命令
+├── playwright.config.js      Playwright 端到端测试配置
+├── README.md                 项目说明文档
+├── vite.config.js            Vite 构建配置
+└── vitest.config.js          Vitest 单元测试配置
+
+
+二、各文件/目录作用
+------------------------------------------------------------
+
+【核心运行与构建】
+
+package.json
+  项目“身份证”。记录项目名、依赖包、脚本命令等。
+  常用命令通常包括 npm run dev / build / test 等。
+
+index.html
+  Vite 的入口 HTML 文件。
+  Vue 应用会挂载到这个页面中的根节点上。
+
+src/
+  你写业务代码的主目录。
+  通常包含组件、页面、路由、状态管理、样式、工具函数等。
+  日常开发主要修改这里。
+
+public/
+  静态资源目录。
+  里面的文件会原样拷贝到构建产物中，例如 favicon、robots.txt 等。
+  一般不经过 Vite 处理。
+
+vite.config.js
+  Vite 构建与开发服务器配置。
+  可配置插件、路径别名、代理、构建选项等。
+
+README.md
+  项目说明文档。
+  可记录项目介绍、启动方式、目录说明、开发规范等。
+
+
+【代码质量与格式化】
+
+eslint.config.js
+  ESLint 配置文件。
+  ESLint 用于检查代码质量、潜在错误和团队规范。
+
+.prettierrc.json
+  Prettier 配置文件。
+  Prettier 用于统一代码格式，如引号、分号、缩进、换行等。
+
+.oxlintrc.json
+  Oxlint 配置文件。
+  Oxlint 是 Rust 编写的快速 linter，可作为快速检查层。
+  如果 package.json 中没有安装 oxlint，这个文件可以删除；
+  如果项目主要使用 ESLint，也可按需保留或移除。
+
+.editorconfig
+  跨编辑器统一代码风格。
+  用于约定缩进、字符集、换行符、行尾空格等。
+  对 VS Code、WebStorm 等编辑器都有效。
+
+jsconfig.json
+  JavaScript 项目的编辑器与路径提示配置。
+  可配置路径别名、include/exclude、智能提示等。
+  因为当前项目没有使用 TypeScript，所以是 jsconfig 而不是 tsconfig。
+
+
+【测试相关】
+
+vitest.config.js
+  Vitest 单元测试配置。
+  Vitest 与 Vite 集成紧密，用于测试函数、组件等小单元。
+
+playwright.config.js
+  Playwright 端到端测试配置。
+  用于模拟真实用户操作浏览器，验证完整业务流程。
+
+e2e/
+  端到端测试用例目录。
+  存放 Playwright 等 E2E 测试脚本。
+  如果暂时不做端到端测试，可以保留但不影响开发；
+  确定不用时，可删除该目录、playwright.config.js 及相关依赖。
+
+
+【编辑器与 Git】
+
+.vscode/
+  VS Code 工作区配置目录。
+  可包含推荐插件、保存自动格式化、调试配置等。
+  不是项目运行必需，可按团队习惯保留、修改或删除。
+
+.gitignore
+  Git 忽略规则。
+  通常忽略 node_modules/、dist/、.env.local 等不应提交的内容。
+
+.gitattributes
+  Git 文件属性配置。
+  常用于统一换行符、指定文本/二进制处理、Git LFS 等。
+  小项目可以暂时不管，但建议保留。
