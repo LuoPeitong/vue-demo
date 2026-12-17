@@ -12,6 +12,7 @@ node_modules
 dist
 dist-ssr
 coverage
+# Local environment files; the common .env and .env.example template stay tracked.
 *.local
 
 # Editor directories and files
